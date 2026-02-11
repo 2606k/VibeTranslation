@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>英文名生成器 - 找到属于你的英文名</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌟 英文名生成器</h1>
+      <p class="subtitle">基于你的个性，找到最适合的英文名</p>
+    </header>
+
+    <main>
+      <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+      </div>
+      <div class="step-indicator">
+        <span id="currentStep">1</span> / <span id="totalSteps">6</span>
+      </div>
+
+      <form id="nameForm">
+        <!-- 步骤1: 中文名 -->
+        <div class="step active" data-step="1">
+          <h2>你的中文名是？</h2>
+          <p class="hint">这是唯一必填项，我们会基于发音为你匹配</p>
+          <input
+            type="text"
+            id="chineseName"
+            name="chineseName"
+            placeholder="例如：奔向"
+            maxlength="10"
+            required
+            class="input-main"
+          >
+        </div>
+
+        <!-- 步骤2: 性别 -->
+        <div class="step" data-step="2">
+          <h2>你的性别是？</h2>
+          <p class="hint">可选，帮助推荐更合适的名字</p>
+          <div class="options-grid">
+            <label class="option-card">
+              <input type="radio" name="gender" value="男">
+              <span class="card-content">👨 男</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="gender" value="女">
+              <span class="card-content">👩 女</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="gender" value="中性">
+              <span class="card-content">🧑 中性</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 步骤3: 年龄段和爱好 -->
+        <div class="step" data-step="3">
+          <h2>关于你的更多信息</h2>
+          <p class="hint">可选，让推荐更精准</p>
+
+          <div class="form-group">
+            <label>年龄段</label>
+            <select name="ageGroup" id="ageGroup">
+              <option value="">-- 请选择 --</option>
+              <option value="学生(18岁以下)">学生(18岁以下)</option>
+              <option value="大学生(18-24)">大学生(18-24)</option>
+              <option value="职场新人(25-30)">职场新人(25-30)</option>
+              <option value="职场中坚(31-40)">职场中坚(31-40)</option>
+              <option value="资深人士(40+)">资深人士(40+)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>爱好（可多选）</label>
+            <div class="checkbox-grid">
+              <label class="checkbox-item">
+                <input type="checkbox" name="hobbies" value="游戏">
+                <span>🎮 游戏</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="hobbies" value="科技">
+                <span>💻 科技</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="hobbies" value="文艺">
+                <span>🎨 文艺</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="hobbies" value="运动">
+                <span>⚽ 运动</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="hobbies" value="阅读">
+                <span>📚 阅读</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="hobbies" value="音乐">
+                <span>🎵 音乐</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="hobbies" value="旅行">
+                <span>✈️ 旅行</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="hobbies" value="美食">
+                <span>🍜 美食</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 步骤4: MBTI -->
+        <div class="step" data-step="4">
+          <h2>你的MBTI人格类型？</h2>
+          <p class="hint">可选，性格会影响名字的气质</p>
+          <select name="mbti" id="mbti" class="select-main">
+            <option value="">-- 不确定/跳过 --</option>
+            <optgroup label="分析家">
+              <option value="INTJ">INTJ - 建筑师</option>
+              <option value="INTP">INTP - 逻辑学家</option>
+              <option value="ENTJ">ENTJ - 指挥官</option>
+              <option value="ENTP">ENTP - 辩论家</option>
+            </optgroup>
+            <optgroup label="外交家">
+              <option value="INFJ">INFJ - 提倡者</option>
+              <option value="INFP">INFP - 调停者</option>
+              <option value="ENFJ">ENFJ - 主人公</option>
+              <option value="ENFP">ENFP - 竞选者</option>
+            </optgroup>
+            <optgroup label="守护者">
+              <option value="ISTJ">ISTJ - 物流师</option>
+              <option value="ISFJ">ISFJ - 守卫者</option>
+              <option value="ESTJ">ESTJ - 总经理</option>
+              <option value="ESFJ">ESFJ - 执政官</option>
+            </optgroup>
+            <optgroup label="探险家">
+              <option value="ISTP">ISTP - 鉴赏家</option>
+              <option value="ISFP">ISFP - 探险家</option>
+              <option value="ESTP">ESTP - 企业家</option>
+              <option value="ESFP">ESFP - 表演者</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- 步骤5: 星座和风格 -->
+        <div class="step" data-step="5">
+          <h2>星座与风格偏好</h2>
+          <p class="hint">可选，进一步个性化你的英文名</p>
+
+          <div class="form-group">
+            <label>星座</label>
+            <select name="zodiac" id="zodiac">
+              <option value="">-- 请选择 --</option>
+              <option value="白羊座">♈ 白羊座 (3.21-4.19)</option>
+              <option value="金牛座">♉ 金牛座 (4.20-5.20)</option>
+              <option value="双子座">♊ 双子座 (5.21-6.21)</option>
+              <option value="巨蟹座">♋ 巨蟹座 (6.22-7.22)</option>
+              <option value="狮子座">♌ 狮子座 (7.23-8.22)</option>
+              <option value="处女座">♍ 处女座 (8.23-9.22)</option>
+              <option value="天秤座">♎ 天秤座 (9.23-10.23)</option>
+              <option value="天蝎座">♏ 天蝎座 (10.24-11.22)</option>
+              <option value="射手座">♐ 射手座 (11.23-12.21)</option>
+              <option value="摩羯座">♑ 摩羯座 (12.22-1.19)</option>
+              <option value="水瓶座">♒ 水瓶座 (1.20-2.18)</option>
+              <option value="双鱼座">♓ 双鱼座 (2.19-3.20)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>风格偏好</label>
+            <div class="options-grid style-grid">
+              <label class="option-card">
+                <input type="radio" name="style" value="专业">
+                <span class="card-content">💼 专业<small>稳重可靠</small></span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="style" value="酷炫">
+                <span class="card-content">🔥 酷炫<small>独特有力</small></span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="style" value="可爱">
+                <span class="card-content">🌸 可爱<small>甜美亲切</small></span>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="style" value="神秘">
+                <span class="card-content">🌙 神秘<small>优雅深邃</small></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 步骤6: 额外描述 -->
+        <div class="step" data-step="6">
+          <h2>还有什么想告诉我们的？</h2>
+          <p class="hint">可选，最多100字，例如"想像超级英雄一样"</p>
+          <textarea
+            name="extra"
+            id="extra"
+            placeholder="描述你理想中的英文名感觉..."
+            maxlength="100"
+            rows="4"
+          ></textarea>
+          <div class="char-count"><span id="charCount">0</span>/100</div>
+        </div>
+      </form>
+
+      <!-- 导航按钮 -->
+      <div class="nav-buttons">
+        <button type="button" id="prevBtn" class="btn btn-secondary" disabled>上一步</button>
+        <button type="button" id="nextBtn" class="btn btn-primary">下一步</button>
+        <button type="button" id="submitBtn" class="btn btn-success" style="display:none">生成英文名 ✨</button>
+      </div>
+
+      <!-- 结果区域 -->
+      <div id="resultSection" class="result-section" style="display:none">
+        <h2>🎉 为你推荐的英文名</h2>
+        <div id="resultContent" class="result-content"></div>
+        <button type="button" id="restartBtn" class="btn btn-secondary">重新开始</button>
+      </div>
+
+      <!-- 加载状态 -->
+      <div id="loading" class="loading" style="display:none">
+        <div class="spinner"></div>
+        <p>正在为你匹配最合适的英文名...</p>
+      </div>
+    </main>
+
+    <footer>
+      <p>基于 Gemini3-Pro-Preview 智能推荐 · 参考 Behind The Name 词源数据</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+  <script  color="255,182,193" opacity='1' zIndex="-1" count="100" src="https://cdn.bootcss.com/canvas-nest.js/2.0.4/canvas-nest.js" type="text/javascript"></script>
+</body>
+</html>
